@@ -230,4 +230,8 @@ body {
    MOBILE
 ───────────────────────────────────────── */
 @media (max-width: 768px) {
+  /* Ensure wrap has comfortable side padding */
+  .wrap {
+    padding-inline: clamp(1rem, 5vw, 1.5rem);
+  }
 }

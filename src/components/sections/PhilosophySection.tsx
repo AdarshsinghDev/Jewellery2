@@ -123,7 +123,7 @@ export default function PhilosophySection() {
         {/* Three pillars — footnote style */}
         <FadeUp delay={0.55}>
           <div
-            className="mt-12 flex flex-col md:flex-row gap-8 md:gap-0"
+            className="mt-12 flex flex-col md:flex-row gap-6 md:gap-0"
             style={{
               borderTop: "1px solid rgba(248,244,239,0.06)",
               paddingTop: "2rem",
@@ -136,11 +136,7 @@ export default function PhilosophySection() {
             ].map((p, i) => (
               <div
                 key={p.word}
-                className="flex-1"
-                style={{
-                  paddingLeft: i > 0 ? "clamp(1.5rem,3vw,3rem)" : 0,
-                  borderLeft: i > 0 ? "1px solid rgba(248,244,239,0.06)" : "none",
-                }}
+                className={`flex-1 ${i > 0 ? "md:border-l md:border-[rgba(248,244,239,0.06)] md:pl-[clamp(1.5rem,3vw,3rem)] pt-4 md:pt-0 border-t border-[rgba(248,244,239,0.06)] md:border-t-0" : ""}`}
               >
                 <p
                   style={{

@@ -63,7 +63,7 @@ export default function CraftsmanshipSection() {
         </div>
 
         {/* RIGHT: Content */}
-        <div style={{ padding: "clamp(4rem,8vw,8rem) clamp(2rem,5vw,5.5rem) clamp(4rem,8vw,8rem) clamp(2rem,4vw,4rem)" }}>
+        <div style={{ padding: "clamp(3rem,8vw,8rem) clamp(1.25rem,5vw,5.5rem) clamp(3rem,8vw,8rem) clamp(1.25rem,4vw,4rem)" }}>
 
           <FadeUp delay={0}>
             <span style={{ display: "block", width: "36px", height: "1px", background: "var(--color-gold)", marginBottom: "2rem" }} />

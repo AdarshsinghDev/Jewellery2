@@ -82,7 +82,7 @@ export default function StorySection() {
           {/* ── Right: Copy — generous spacing throughout ── */}
           <div
             className="md:col-span-7 pt-12 md:pt-0"
-            style={{ paddingLeft: "clamp(2rem, 7vw, 7rem)" }}
+            style={{ paddingLeft: "clamp(0rem, 7vw, 7rem)" }}
           >
 
             {/* Gold rule — standalone, full breathing room */}

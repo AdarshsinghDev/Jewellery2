@@ -59,8 +59,8 @@ const products = [
   },
 ];
 
-/* Vertical offsets to break the grid */
-const offsets = ["0px", "clamp(2rem,4vw,5rem)", "clamp(-1rem,-2vw,-2rem)", "clamp(3rem,5vw,6rem)"];
+/* Vertical offsets to break the grid — desktop only */
+const desktopOffsetClasses = ["md:mt-0", "md:mt-16", "md:-mt-4", "md:mt-20"];
 
 export default function FeaturedCollection() {
   return (
@@ -124,8 +124,12 @@ export default function FeaturedCollection() {
           {products.map((p, i) => (
             <motion.article
               key={p.id}
-              className="group"
-              style={{ marginTop: offsets[i] }}
+              className={`group ${desktopOffsetClasses[i]}`}
+              style={{
+                // offset only on md+ screens
+                marginTop: undefined,
+              }}
+              // We apply desktop offset via a wrapper approach
               initial={{ opacity: 0, y: 32 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-5%" }}

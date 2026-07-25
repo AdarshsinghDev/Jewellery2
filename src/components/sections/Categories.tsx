@@ -51,20 +51,35 @@ export default function Categories() {
           </div>
         </div>
 
-        {/* Mosaic — desktop: 4-col, rows 2 */}
+        {/* Mobile: simple 2×2 grid */}
+        <div className="grid grid-cols-2 gap-1 md:hidden">
+          {cats.map((cat, i) => (
+            <motion.div
+              key={cat.name}
+              initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }} transition={{ duration: 0.9, delay: i * 0.07, ease }}
+            >
+              <CatCell
+                name={cat.name} count={cat.count} image={cat.image} sizes={cat.sizes}
+                aspect="100%"
+                wide={false} tall={false}
+              />
+            </motion.div>
+          ))}
+        </div>
+
+        {/* Desktop: editorial mosaic */}
         <div
+          className="hidden md:grid"
           style={{
-            display: "grid",
             gridTemplateColumns: "repeat(4, 1fr)",
             gridTemplateRows: "auto auto",
             gap: "clamp(0.25rem,0.5vw,0.5rem)",
           }}
-          className="grid-cols-2 md:grid-cols-4"
         >
           {/* Rings — tall, col 1, rows 1–2 */}
           <motion.div
             style={{ gridColumn: "1", gridRow: "1 / 3" }}
-            className="col-span-1"
             initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }} transition={{ duration: 0.9, delay: 0, ease }}
           >
@@ -74,7 +89,6 @@ export default function Categories() {
           {/* Necklaces — wide, cols 2–3, row 1 */}
           <motion.div
             style={{ gridColumn: "2 / 4", gridRow: "1" }}
-            className="col-span-2"
             initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }} transition={{ duration: 0.9, delay: 0.08, ease }}
           >
@@ -84,7 +98,6 @@ export default function Categories() {
           {/* Earrings — col 4, row 1 */}
           <motion.div
             style={{ gridColumn: "4", gridRow: "1" }}
-            className="col-span-1"
             initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }} transition={{ duration: 0.9, delay: 0.14, ease }}
           >
@@ -94,7 +107,6 @@ export default function Categories() {
           {/* Bracelets — cols 2–4, row 2 */}
           <motion.div
             style={{ gridColumn: "2 / 5", gridRow: "2" }}
-            className="col-span-3"
             initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }} transition={{ duration: 0.9, delay: 0.2, ease }}
           >

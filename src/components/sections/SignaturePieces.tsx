@@ -116,7 +116,7 @@ export default function SignaturePieces() {
             {/* Text */}
             <div
               className={`flex flex-col justify-center ${i % 2 === 1 ? "md:order-1" : ""}`}
-              style={{ padding: "clamp(2.5rem,5vw,5rem) clamp(2rem,5vw,5.5rem)" }}
+              style={{ padding: "clamp(2rem,5vw,5rem) clamp(1.25rem,5vw,5.5rem)" }}
             >
               <span style={{ display: "block", width: "36px", height: "1px", background: "var(--color-gold)", marginBottom: "2rem" }} />
 

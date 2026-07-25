@@ -127,7 +127,7 @@ export default function Footer() {
           <p className="text-label" style={{ color: "rgba(158,142,122,0.4)" }}>
             © {new Date().getFullYear()} Indo Nordic Fine Jewelry. All rights reserved.
           </p>
-          <div className="flex items-center gap-6">
+          <div className="flex items-center gap-6 flex-wrap">
             {["Privacy Policy", "Terms", "Legal"].map((l) => (
               <Link
                 key={l}
@@ -140,7 +140,7 @@ export default function Footer() {
             ))}
           </div>
           {/* Payment icons (text-based, premium) */}
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-3 flex-wrap">
             {["Visa", "MC", "Amex", "UPI"].map((p) => (
               <span
                 key={p}
