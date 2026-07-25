@@ -47,7 +47,7 @@ export default function Navigation() {
         style={{
           position: "fixed",
           top: 0, left: 0, right: 0,
-          zIndex: 50,
+          zIndex: 60,
         }}
         animate={{ y: visible ? 0 : -80, opacity: visible ? 1 : 0 }}
         transition={{ duration: 0.45, ease }}
@@ -140,13 +140,20 @@ export default function Navigation() {
               </button>
             </div>
 
-            {/* MOBILE: hamburger */}
+            {/* MOBILE: hamburger / close button */}
             <button
               className="md:hidden ml-auto"
               onClick={() => setMenuOpen(!menuOpen)}
               aria-label="Toggle navigation menu"
               aria-expanded={menuOpen}
-              style={{ background: "none", border: "none",  padding: "0.25rem" }}
+              style={{
+                background: "none",
+                border: "none",
+                padding: "0.5rem",
+                position: "relative",
+                zIndex: 60,          /* always above the menu overlay (z-40) */
+                cursor: "pointer",
+              }}
             >
               <div style={{ display: "flex", flexDirection: "column", gap: "5px" }}>
                 {[0, 1, 2].map((i) => (
@@ -154,17 +161,19 @@ export default function Navigation() {
                     key={i}
                     style={{
                       display: "block",
-                      height: "1px",
+                      height: "1.5px",
                       width: i === 1 ? "16px" : "24px",
-                      background: scrolled ? "#1A1A1A" : "#FBF9F6",
-                      transition: "background 0.5s ease",
+                      /* when menu is open → dark lines (ivory bg); else follow scroll state */
+                      background: menuOpen ? "#1A1A1A" : scrolled ? "#1A1A1A" : "#FBF9F6",
+                      borderRadius: "1px",
+                      transition: "background 0.3s ease",
                     }}
                     animate={
                       menuOpen
-                        ? i === 0 ? { rotate: 45, y: 6 }
-                        : i === 1 ? { opacity: 0, x: -8 }
-                        : { rotate: -45, y: -6 }
-                        : { rotate: 0, y: 0, opacity: 1, x: 0 }
+                        ? i === 0 ? { rotate: 45,  y: 6.5, width: "24px" }
+                        : i === 1 ? { opacity: 0,  x: -8 }
+                        : { rotate: -45, y: -6.5, width: "24px" }
+                        : { rotate: 0, y: 0, opacity: 1, x: 0, width: i === 1 ? "16px" : "24px" }
                     }
                     transition={{ duration: 0.35, ease }}
                   />
